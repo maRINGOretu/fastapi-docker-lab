@@ -4,7 +4,7 @@ environment: production
 image:
   registry: ghcr.io
   repository: maringoretu/fastapi-docker-lab
-  tag: sha-5a8e7169ae556823aa18a7929a48c0a36f0003ea
+  tag: sha-5b854fc794368f64d41995b825390059d90716b4
 
 container:
   port: 8000
