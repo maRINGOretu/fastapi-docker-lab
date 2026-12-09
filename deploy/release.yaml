@@ -1,0 +1,27 @@
+app: fastapi-docker-lab
+environment: production
+
+image:
+  registry: ghcr.io
+  repository: maringoretu/fastapi-docker-lab
+  tag: sha-5a8e7169ae556823aa18a7929a48c0a36f0003ea
+
+container:
+  port: 8000
+
+health:
+  path: /common/healthcheck
+
+strategy:
+  type: canary
+  stages: [0, 10, 50, 100]
+
+platforms:
+  azure_container_apps:
+    region: westeurope
+    resources:
+      cpu: 0.5
+      memory: 1Gi
+    scaling:
+      min_replicas: 0
+      max_replicas: 2
