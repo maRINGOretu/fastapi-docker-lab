@@ -26,3 +26,14 @@ variable "host_port" {
     error_message = "Use an integer port between 1024 and 65535."
   }
 }
+
+variable "host_port_second" {
+  description = "Port exposed on localhost for the second API instance"
+  type        = number
+  default     = 8089
+
+  validation {
+    condition     = var.host_port_second >= 1024 && var.host_port_second <= 65535 && floor(var.host_port_second) == var.host_port_second
+    error_message = "Use an integer port between 1024 and 65535."
+  }
+}
