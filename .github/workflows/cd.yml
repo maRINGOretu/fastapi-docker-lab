@@ -125,11 +125,18 @@ jobs:
               --region "$GCP_REGION" \
               --format='value(status.url)')
           else
-            FQDN=$(az containerapp show \
+            REVISION=$(az containerapp show \
               --name "$AZURE_CONTAINER_APP" \
               --resource-group "$AZURE_RESOURCE_GROUP" \
-              --query "properties.configuration.ingress.fqdn" \
+              --query "properties.latestRevisionName" \
               --output tsv)
+            FQDN=$(az containerapp revision show \
+              --name "$AZURE_CONTAINER_APP" \
+              --resource-group "$AZURE_RESOURCE_GROUP" \
+              --revision "$REVISION" \
+              --query "properties.fqdn" \
+              --output tsv)
+            echo "Deployed revision: $REVISION"
             URL="https://$FQDN"
           fi
           if [[ ! "$URL" =~ ^https://.+ ]]; then
